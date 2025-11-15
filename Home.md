@@ -33,21 +33,21 @@ An example screenshot of a game developed with PAKET is shown in the following s
 
 *   [Overview](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Overview)
 *   [Supported Platforms](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Platforms)
-*   Game Definition Language (.pak)
-    *   Comments
-    *   Global Text Definitions
-    *   Screen Dimensions Definitions
-    *   Other Global Definitions
-    *   Localization Files
-    *   Item Definition
-    *   Object Type Definition
-    *   Room Definition
-    *   Scripts
-    *   Dialogue Definitions
-    *   Cutscene Definitions
-    *   Saving and Loading Games
-    *   Sound Effects
-    *   Music
+*   [Game Definition Language (.pak)](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak))
+    *   [Comments](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#comments)
+    *   [Global Text Definitions](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#text)
+    *   [Screen Dimensions Definitions](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#screen)
+    *   [Other Global Definitions](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#global)
+    *   [Localization Files](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#localization)
+    *   [Item Definition](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#items)
+    *   [Object Type Definition](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#objects)
+    *   [Room Definition](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#rooms)
+    *   [Scripts](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#scripts)
+    *   [Dialogue Definitions](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#dialogue)
+    *   [Cutscene Definitions](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#cutscenes)
+    *   [Saving and Loading Games](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#savegames)
+    *   [Sound Effects](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#sound)
+    *   [Music](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#music)
 *   PAKET Compiler
 
 * * *
