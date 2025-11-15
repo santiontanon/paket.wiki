@@ -3,7 +3,7 @@
 
 This short tutorial will teach you how to create your very first project using the PAKET Engine. It's the simplest possible project you can create. Other tutorials will teach you more advanced features of the engine. You can find the full documentation of the PAKET engine here: [PAKETCompiler](../doc/PAKETCompiler.html).  
   
-You can do this tutorial from scratch without any additional file, other than the PAKET engine jar file. But we have prepared data files ready for you so that you can just download them and compile the resulting game. You can get the files here: [tutorial1-hello-world.zip](tutorial1-hello-world.zip).  
+You can do this tutorial from scratch without any additional file, other than the PAKET engine jar file. But we have prepared data files ready for you so that you can just download them and compile the resulting game. You can find the files in the `examples/tutorials` folder.
   
 
 Step 1: Font, pointers and GUI graphics.
