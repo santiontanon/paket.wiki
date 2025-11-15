@@ -11,3 +11,5 @@ The general idea of the PAKET engine is as follows:
 *   The engine is **very** limited. It is designed to run on 8bit machines with very limited memory. So, do not expect being able to create things like Monkey Island. For example, only a single walking character is supported, all other objects are static (you might be able to make other objects move with clever use of scripts, but it's not going to be easy). Since there will, for sure, be things that you want to do that are not supported, the engine can be easily extended with custom assembler functions that you can call from the game scripts.
 
 With those general ideas explained, the rest of this document describes the .pak game definition language, and the rest of the aspects of the engine in detail.
+
+Back [home](https://github.com/santiontanon/paket/wiki)
