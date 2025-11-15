@@ -48,7 +48,7 @@ An example screenshot of a game developed with PAKET is shown in the following s
     *   [Saving and Loading Games](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#savegames)
     *   [Sound Effects](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#sound)
     *   [Music](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Game-Definition-Language-(.pak)#music)
-*   PAKET Compiler
+*   [PAKET Compiler](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Compiler)
 
 * * *
 
