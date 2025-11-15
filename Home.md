@@ -66,3 +66,6 @@ An example screenshot of a game developed with PAKET is shown in the following s
 
 See the "examples" folder for the full source code and media files for all three episodes of "The Key", and also our initial demo "Escape the Rom".
 
+<img width="420" height="300" alt="ss1-cpc" src="https://github.com/user-attachments/assets/3dab9522-1e0c-42ea-ab50-b3ad0d35e68d" />
+<img width="420" height="300" alt="ss2-cpc" src="https://github.com/user-attachments/assets/f3654579-3200-4701-be21-2b41fcfda3fa" />
+
