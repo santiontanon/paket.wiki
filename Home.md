@@ -32,7 +32,7 @@ An example screenshot of a game developed with PAKET is shown in the following s
 # Outline
 
 *   [Overview](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Overview)
-*   Supported Platforms
+*   [Supported Platforms](https://github.com/santiontanon/paket/wiki/Documentation-%E2%80%90-Platforms)
 *   Game Definition Language (.pak)
     *   Comments
     *   Global Text Definitions
