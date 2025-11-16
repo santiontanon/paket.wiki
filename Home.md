@@ -70,7 +70,7 @@ Example screenshots of a game developed with PAKET are below (running on an Amst
 
 See the "examples" folder for the full source code and media files for:
 * [Escape the ROM](https://github.com/santiontanon/paket/tree/main/examples/escapetherom)
-* The Key: Ep 1
+* [The Key: Ep 1](https://github.com/santiontanon/paket/tree/main/examples/thekey-ep1/cpc)
 * The Key: Ep 2
 * The Key: Ep 3
 
