@@ -61,7 +61,7 @@ Example screenshots of a game developed with PAKET are below (running on an Amst
 * [Tutorial 1: Hello World](https://github.com/santiontanon/paket/wiki/Tutorial-1)
 * [Tutorial 2: Objects](https://github.com/santiontanon/paket/wiki/Tutorial-2)
 * [Tutorial 3: Player](https://github.com/santiontanon/paket/wiki/Tutorial-3)
-* Tutorial 4: Multiple Rooms
+* [Tutorial 4: Multiple Rooms](https://github.com/santiontanon/paket/wiki/Tutorial-4)
 * Tutorial 5: Bells and Whistles
 
 * * *
