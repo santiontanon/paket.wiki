@@ -68,5 +68,9 @@ Example screenshots of a game developed with PAKET are below (running on an Amst
 
 # Example Full Games
 
-See the "examples" folder for the full source code and media files for all three episodes of "The Key", and also our initial demo "Escape the Rom".
+See the "examples" folder for the full source code and media files for:
+* [Escape the ROM](https://github.com/santiontanon/paket/tree/main/examples/escapetherom)
+* The Key: Ep 1
+* The Key: Ep 2
+* The Key: Ep 3
 
