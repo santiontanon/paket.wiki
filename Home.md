@@ -74,3 +74,7 @@ See the "examples" folder for the full source code and media files for:
 * The Key: Ep 2
 * The Key: Ep 3
 
+Note: while "Escape the ROM" purely uses PAKET functionality, the three episodes of The Key make heavy use of custom assembler routines to implement special game mechanics in some of the game puzzles, or in-game cinematics (such as the intro scene where the main character drives the car to the mansion). So, these are also a good source of examples on how to customize the engine with additional features not directly supported.
+
+
+
