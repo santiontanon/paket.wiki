@@ -109,14 +109,18 @@ And that's it, we have everything we need to create our first "game"! Time to co
 Step 4: Compiling your Game.
 ============================
 
-The final step is to compile your game. Assuming that you have the PAKET.jar in the same folder as the tutorials, you can just open a command line, and enter the following command to compile the game for Amstrad CPC:  
+The final step is to compile your game. For this, you will actually need the PAKET compiler as a jar file. If you do not have it, you can run the `build.sh` file in the root directory of this repository. After a few seconds, you should see a directory called `target` being created, with a file called `PAKET.jar` in it. If you got that, you have the PAKET compiler ready to use!
 
-`java -jar PAKET.jar tutorial1-hello-world/cpc/game.pak cpc en tutorial1-hello-world/built/cpc`
+Now, assuming that you have the PAKET.jar built, and that you are going to compile the tutorial from the files we provide in this repository. Open a command line terminal, navigate to the `examples/tutorials/tutorial1-hello-world` folder in this repo, and type this for compiling for CPC:
+
+`java -jar ../../../target/PAKET.jar cpc/game.pak cpc en cpc/built`
   
 Or this for compiling for MSX:  
 
-`java -jar PAKET.jar tutorial1-hello-world/cpc/game.pak cpc en tutorial1-hello-world/built/msx`
-  
-As a result, you will see that the PAKET compiler spits out a lot of things (that you can ignore for now, and if you don't want to see them, you can add the -quiet flag to the call, or if you want to see less, you can add -diggest). Also, as a result, the game will have been built in the "tutorial1-hello-world/built/cpc" or "tutorial1-hello-world/built/msx" folders, where you will find .cdt/.dsk files for CPC and .rom for MSX. You will also find lots of other things, such as symbol files and an .html of the resulting game assembler code, in case you want to inspect it, and a full "src" folder with the source code and data files that the compiler generated to build your game. Basically, the PAKET compiler works by first instantiating a set of assembler file patterns based on the .pak files and data, and then compiling them as if they were a regular game programmed in assembler. The result is then packaged as a .cdt/.dsk/.rom file that can be loaded in an emulator or real hardware, but all the intermediate steps are saved in the built file for inspection. We will explore more of those files in later tutorials.  
-  
+`java -jar ../../../target/PAKET.jar cpc/game.pak cpc en cpc/built`
+
+The commands above are also already there in the tutorial files (see the `build-cpc.sh` and `build-msx.sh` scripts we provide). If you created the tutorial files from scratch in your own folder, you will have to just adjust the commands above to refer to the files in the folders where you placed them.
+
+In any case, after compiling, you will see that the PAKET compiler spits out a lot of things (that you can ignore for now, and if you don't want to see them, you can add the -quiet flag to the call, or if you want to see less, you can add -diggest). Also, as a result, the game will have been built in the "tutorial1-hello-world/cpc/build" or "tutorial1-hello-world/msx/build" folders, where you will find .cdt/.dsk files for CPC and .rom for MSX. You will also find lots of other things, such as symbol files and an .html of the resulting game assembler code, in case you want to inspect it, and a full "src" folder with the source code and data files that the compiler generated to build your game. Basically, the PAKET compiler works by first instantiating a set of assembler file patterns based on the .pak files and data, and then compiling them as if they were a regular game programmed in assembler. The result is then packaged as a .cdt/.dsk/.rom file that can be loaded in an emulator or real hardware, but all the intermediate steps are saved in the built folder for inspection. We will explore more of those files in later tutorials.  
+
 For now, feel free to launch your game in an emulator or real hardware and enjoy your first PAKET Engine "game"!
