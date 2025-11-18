@@ -70,9 +70,9 @@ Example screenshots of a game developed with PAKET are below (running on an Amst
 
 See the "examples" folder for the full source code and media files for:
 * [Escape the ROM](https://github.com/santiontanon/paket/tree/main/examples/escapetherom)
-* [The Key: Ep 1](https://github.com/santiontanon/paket/tree/main/examples/thekey-ep1/cpc)
-* The Key: Ep 2
-* The Key: Ep 3
+* [The Key: Ep 1](https://github.com/santiontanon/paket/tree/main/examples/thekey-ep1)
+* [The Key: Ep 2](https://github.com/santiontanon/paket/tree/main/examples/thekey-ep2)
+* [The Key: Ep 3](https://github.com/santiontanon/paket/tree/main/examples/thekey-ep3)
 
 Note: while "Escape the ROM" purely uses PAKET functionality, the three episodes of The Key make heavy use of custom assembler routines to implement special game mechanics in some of the game puzzles, or in-game cinematics (such as the intro scene where the main character drives the car to the mansion). So, these are also a good source of examples on how to customize the engine with additional features not directly supported.
 
