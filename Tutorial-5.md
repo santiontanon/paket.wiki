@@ -511,19 +511,17 @@ It is common to release point and click games in multiple languages. The PAKET e
         "Una llave."    
         
     
-    When adding your translations pay attention to capitalization and spaces. If the original string is `" with "`, translate it to `" con "`, with exactly a space before and a space afterwards, and all in lower case, respecting the original casing and spacing. Otherwise, the text might not display properly in the game.
-*   Now you can just recompile your game for both languages:
-    *   Running this from the tutorial folder (i.e., from `examples/tutorials/tutorial5-bells-and-whistles`) will generate an english version:
+    When adding your translations pay attention to capitalization and spaces. If the original string is `" with "`, translate it to `" con "`, with exactly a space before and a space afterwards, and all in lower case, respecting the original casing and spacing. Otherwise, the text might not display properly in the game. Now you can just recompile your game for both languages:
+*   Running this from the tutorial folder (i.e., from `examples/tutorials/tutorial5-bells-and-whistles`) will generate an english version:
     
-        
+```        
         java -jar ../../../target/PAKET.jar cpc/game.pak cpc en cpc/built
+```
+            
+*   And running this from the tutorial folder will generate a spanish version:
 
-        
-    
-    *   And running this from the tutorial folder will generate a spanish version:
-    
-        
+```
         java -jar ../../../target/PAKET.jar cpc/game.pak cpc es cpc/built
-        
+```        
     
 *   You can create as many copies of the localization file as you want, each of them with a different language. Just be careful with one detail: if you change the text in the original language, you will have to update each localization file. So, we recommend leaving localizations for the very end of the development cycle. Another useful flag is `-partial-localization`, in case you want a localizaiton that only overwrites part of the text strings and not all (the localization file can then just contain a small subset of sentences). This is useful, for example, to generate a version with "slang", for which most of the text will be the same, but just some parts want to be replaced.
