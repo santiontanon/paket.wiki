@@ -55,7 +55,32 @@ Once all the information in the .pak files is parsed. The compiler is ready to s
 
 ## Step 5.1: Initialize Optimizers
 
-... [explain optimization process, what data is optimized, and the meaning of banks, and how to configure them with flags]
+Text, object, room and tile data use a lot of space in RAM. So, the PAKET engine attempts to optimize this to save space and be able to fit a larger game in memory. The idea is the following:
+* Imagine that we are creating a game to be loaded from tape, and which has 8kb of text data in a game. Imagine also that if we compress this text, it compresses to, say, 4kb.
+* If we were to just store the text uncompressed, we would use 8kb of space in the tape, and 8kb of space in RAM, and that's it.
+* If we were to just compress it, we would use 4kb of space in the tape, but then in RAM, we would have a problem. Because compressed text is unusable unless we decompress it, and decompressing it again uses 8kb of space. So, we would need to store the 4kb of compressed text *and* also have a free 8kb buffer where we can decompress the text to when needed. So, this is not very useful, as we still need those 8kb of RAM free.
+* What the PAKET engine does is something different. The idea is to break the text data into "banks" of a given size, for example 1kb. Now, we could group all our text data into 8 banks, each of 1kb and compress each separately. It is well known that compressing smaller files is harder. So, maybe when compressing each bank separately or text now compresses to maybe 5kb instead of the original 4kb if we were to compress it all in one go. But this is ok, since now, if we want to use the text, we only need to decompress one bank, hence needing only 5kb + a 1kb buffer. This has saved us 2kb in RAM: from "8kb when having the whole text uncompressed" to "5kb of compressed text + 1kb buffer when compressing by banks". This is what the PAKET engine does.
+* Now you would say: and what does compression have to do with "optimization"? The optimizers that the PAKET engine use have the purpose of optimizing how the different data items (text, tiles, objects, rooms) are grouped together in these banks, so that they compress as much as possible. For example, imagine that there are two sentences in the game, one of which says "Look! What's that? A key?", and the other says "Look! What's there? A door?". Clearly these two sentences are similar, and if you were to put them in the same bank, we would get good compression. But if you put them in separate banks, the compressor cannot exploit the commonalities. So, the optimizers explore the different possibilities of assigning items to different banks, trying to optimize compression size. This technique was used in earlier CPC games we developed and was very useful. You can read more about how we did this for Phantomas 2.0 [here](https://santiontanon.blogspot.com/2019/02/space-saving-techniques-in-phantomas-20.html).
+
+### What data is optimized for compression?
+
+[explain the data that is compressed, bank size, etc. and the flags for each data]
+
+[diagram in graffle with all the different things that are compressed, and which buffers they are decompressed to]
+
+
+
+### How the optimization process works?
+
+[explain the process, and how it's slow, so there are alternatives with a heuristic one, flags, etc.]
+
+[explain banks if not explained above]
+
+
+### What happens in "Step 5.1: Initialize Optimizers"?
+
+Now that we understand how optimizers work, this step just initializes the optimizers for text, objects, rooms and tiles. It first looks to see if there is a state file in the build folder from previous runs of the optimizer. If not, then the optimizer is initialized from scratch. If such state is found, the optimizer tries to load it so that we start from that point. Also, if the items to optimize in the file do not match the current ones we are optimizing (i.e., if something has changed in the game), then the optimizer is also initialized from scratch.
+
 
 ## Step 5.2: Instantiate Target Platform
 
