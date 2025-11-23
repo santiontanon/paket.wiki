@@ -72,7 +72,7 @@ There are four different types of data that are optimized (in reality 5, since m
 
 The following diagram attempts to illustrate the information presented above:
 
-<img width="1280" alt="PAKET-compression" src="https://github.com/user-attachments/assets/414cb3a4-ef98-41d8-a9d7-8cca10748e7d" />
+<img width="1280" height="783" alt="PAKET-compression" src="https://github.com/user-attachments/assets/bd00930a-7960-4856-97b8-be297adf3dbd" />
 
 
 ### How the optimization process works?
