@@ -104,11 +104,22 @@ Now that we understand how optimizers work, this step just initializes the optim
 
 ## Step 5.2: Instantiate Target Platform
 
-...
+Each target platform (CPC, MSX, etc.) might have specific features that have to be dealt with in a case-by-case basis, and it is not trivial to write general code that handles all platforms. Because of this, the PAKET compiler puts all the platform-specific code inside of a [`Platform`](https://github.com/santiontanon/paket/blob/main/src/paket/platforms/Platform.java) class. At the moment of writing this text, there were 4 supported platforms: CPC, CPC6128, MSX and MSXMegaROM. Each platform contains code to handle tasks such as:
+* Managing color palettes: as each platform has different palette types, sizes, etc.
+* Convert graphic data to bytes: each platform requires saving data in different formats. For example, in MSX, tiles are stored by representing the "pattern" and the "attributes" separately, while in CPC, these are stored together. 
+* Generate any code/constants related to video memory handling.
+* Manage platform-specific script arguments (e.g. for text printing, clearing screen, etc.)
+* Memory allocation
+
+In you want to add a new platform. I recommend taking a look at the current [CPC](https://github.com/santiontanon/paket/blob/main/src/paket/platforms/CPC.java) and [MSX](https://github.com/santiontanon/paket/blob/main/src/paket/platforms/MSX.java) platform implementation, and reimplement that functionality for your platform of choice. Notice that, in addition to implementing your new platform class, you will also have to implement the engine in assembler for your target platform (and put the assembler code for your new platform [here](https://github.com/santiontanon/paket/tree/main/src/paket/templates)).
+
+In this step, the corresponding platform class, according to the input flags is instantiated for later use.
+
 
 ## Step 5.3: Initialize Password Save System
 
 ...
+
 
 ## Step 5.4: Get Player Object Properties
 
