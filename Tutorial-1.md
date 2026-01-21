@@ -117,7 +117,7 @@ Now, assuming that you have the PAKET.jar built, and that you are going to compi
   
 Or this for compiling for MSX:  
 
-`java -jar ../../../target/PAKET.jar cpc/game.pak cpc en cpc/built`
+`java -jar ../../../target/PAKET.jar msx/game.pak msx en msx/built`
 
 The commands above are also already there in the tutorial files (see the `build-cpc.sh` and `build-msx.sh` scripts we provide). If you created the tutorial files from scratch in your own folder, you will have to just adjust the commands above to refer to the files in the folders where you placed them.
 
