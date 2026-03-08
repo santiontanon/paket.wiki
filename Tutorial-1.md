@@ -32,6 +32,7 @@ The next step is to create a room. Rooms are created using [TILED](https://www.m
 
 *   Dimensions: as stated above, rooms must be at most 16 tiles in width, and at most 11 tiles in height.
 *   Layers: for now just create a single tile layer and call it "background".
+*   Format: in "Map Properties", make sure the "Tile Layer Format" is set to "CSV".
 
 In later tutorials, we will teach you more about rooms, and how to fill them with objects, how to define collision masks, etc. But for now, let's keep it simple!  
   
