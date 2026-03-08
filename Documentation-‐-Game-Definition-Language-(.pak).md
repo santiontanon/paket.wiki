@@ -1,6 +1,13 @@
 # Game Definition Language (.pak)
 
-Games are defined as a .pak file (which can be split in multiple files via the use of standard "include" directives as in many other languages). This .pak file defines first a set of global constants and configuration options (such as the language of the game, etc.), and then needs to define the different items, objects, rooms and dialogues in the game.  
+Games are defined as a .pak file (which can be split in multiple files via the use of standard "include" directives as in many other languages), like this:
+
+    
+    include("my-additional-file.pak")
+
+
+
+This .pak file defines first a set of global constants and configuration options (such as the language of the game, etc.), and then needs to define the different items, objects, rooms and dialogues in the game.  
 
 ### <a name="comments"></a>Comments
 
