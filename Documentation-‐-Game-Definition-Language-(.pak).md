@@ -336,6 +336,7 @@ An example of the room command is shown here:
 The .tmx file defining the room can be edited directly with the TILED map editor, with the following considerations:
 
 *   The background of the room should be made out of 8x8 tiles in CPC and 16x8 tiles in MSX.
+*   Format: in "Map Properties", make sure the "Tile Layer Format" is set to "CSV".
 *   Tiles for a given room should be in a single graphic file. It does not matter if the room uses all the tiles in the graphic file, or if graphic files for different rooms have repeated tiles or not. The compiler will automatically only use the tiles being used, and will look for replicated tiles.
 *   In order to save space, the compiler will look to see if a tile is identical to another one but just mirrored horizontally. When this is found, only one copy is stored in the game, and the other will be generated on the fly. Try to exploit this to save space in your game.
 *   The map should have just the following layers:
