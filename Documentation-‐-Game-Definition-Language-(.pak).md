@@ -289,6 +289,50 @@ The first parameter of the animation command is the speed of the animation (the 
   
 Notice that an animation with a single frame is equivalent to a single image command.  
   
+Player walking animations are defined in a special way however. You cannot specify them with the "animation" command above, as the engine needs to synchronize them with the walk speed. The way walk animations are defined is by specifying individual frames in the "walking-1", "walking-2", "walking-3" and "walking-4" states. Walk animations can only have 1, 2 or 4 frames in duration, if you specify an animation of length duration 3, the engine will complain. For example, a player object, with all the walk animations defined would look like this:
+
+    
+    object("player", "me", "Look at me!"):
+        state("idle", "down"):
+            image("player-8x16.png", 0, 0, 8, 16)
+        state("idle", "up"):
+            image("player-8x16.png", 0, 16, 8, 32)
+        state("idle", "left"):
+            image("player-8x16.png", 0, 32, 8, 48)
+        state("idle", "right"):
+            image("player-8x16.png", 0, 48, 8, 64)
+        state("walking-1", "down"):
+            image("player-8x16.png", 8, 0, 16, 16)
+        state("walking-2", "down"):
+            image("player-8x16.png", 16, 0, 24, 16)
+        state("walking-1", "up"):
+            image("player-8x16.png", 8, 16, 16, 32)
+        state("walking-2", "up"):
+            image("player-8x16.png", 16, 16, 24, 32)
+        state("walking-1", "left"):
+            image("player-8x16.png", 0, 32, 8, 48)
+        state("walking-2", "left"):
+            image("player-8x16.png", 8, 32, 16, 48)
+        state("walking-3", "left"):
+            image("player-8x16.png", 16, 32, 24, 48)
+        state("walking-4", "left"):
+            image("player-8x16.png", 24, 32, 32, 48)
+        state("walking-1", "right"):
+            image("player-8x16.png", 0, 48, 8, 64)
+        state("walking-2", "right"):
+            image("player-8x16.png", 8, 48, 16, 64)
+        state("walking-3", "right"):
+            image("player-8x16.png", 16, 48, 24, 64)
+        state("walking-4", "right"):
+            image("player-8x16.png", 24, 48, 32, 64)
+    
+
+Where you can see that each frame was defined separately. Animation frames are synchronized with the movement of the player to produce the animation. Moreover, in versions 1.0.5 or later of the engine, you can specify the speed of these animations, with the "player-walk-animation-speeds" command, like this:
+
+    player-walk-animation-speeds(4, 2, 4, 2)  # up, right, down, left
+
+This command expects 4 parameters, corresponding to the walk speeds for directions up, right, down and left (in this order). The values can be 1, 2, 4 or 8, and corresponds to the number of pixels that the player needs to move to change to the next frame. The value of 1 will play the animation very fast, and the value of 8 will be very slow (only changing one frame every 8 pixels).
+
 Finally, if you want any frame to be an empty image, you could just author a fully transparent image, or for convenience, you san just say "empty-image(width, height)", which is equivalent.  
   
 You can also associate rules to objects types. For example, something like this:
