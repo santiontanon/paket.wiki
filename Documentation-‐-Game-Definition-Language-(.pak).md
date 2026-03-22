@@ -327,7 +327,7 @@ Player walking animations are defined in a special way however. You cannot speci
             image("player-8x16.png", 24, 48, 32, 64)
     
 
-Where you can see that each frame was defined separately. Animation frames are synchronized with the movement of the player to produce the animation. Moreover, in versions 1.0.5 or later of the engine, you can specify the speed of these animations, with the "player-walk-animation-speeds" command, like this:
+Where you can see that each frame was defined separately. Animation frames are synchronized with the movement of the player to produce the animation. Moreover, in versions 1.0.6 or later of the engine, you can specify the speed of these animations, with the "player-walk-animation-speeds" command, like this:
 
     player-walk-animation-speeds(4, 2, 4, 2)  # up, right, down, left
 
