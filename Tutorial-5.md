@@ -253,7 +253,8 @@ Step 4: Music and SFX
 
 The PAKET engine supports the following format for music files (you cannot mix formats, and all songs must be in the same format):  
 
-*   **TSV**: this is the custom internal PAKET engine music format, where music files are just .tsv files ("tab-separated values"), of the kind that Google Sheets or EXCEL export. It is quite limited in the type of effects or instruments that can be used. But the songs and player are very compact and use very little memory. Please refer to the full engine documentation for an explanation of this format.*   **WYZ**: this is the [WYZTracker](https://github.com/AugustoRuiz/WYZTracker) format. This is a much more powerful player that supports many effects and allows you to create more complex songs, but at the price of being larger and using a bit more CPU.
+*   **TSV**: this is the custom internal PAKET engine music format, where music files are just .tsv files ("tab-separated values"), of the kind that Google Sheets or EXCEL export. It is quite limited in the type of effects or instruments that can be used. But the songs and player are very compact and use very little memory. Please refer to the full engine documentation for an explanation of this format.
+*   **WYZ**: this is the [WYZTracker](https://github.com/AugustoRuiz/WYZTracker) format. This is a much more powerful player that supports many effects and allows you to create more complex songs, but at the price of being larger and using a bit more CPU.
 
 Let us assume that we already have a song in .tsv format called "music.tsv" (which we placed inside of the "sound" folder), together with any sound effects that the song uses. Music can be played with the following scripts:  
 
