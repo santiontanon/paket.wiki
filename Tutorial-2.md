@@ -51,7 +51,7 @@ Let's start from the room we created in Tutorial 1. Make a copy of that room, an
 *   Each object should match the size of the graphic you created, e.g. half-keys will be 8x8 pixels in Amstrad CPC if you use the graphic examples above.
 *   Pay special attention to the object names: name the objects "half-key1", "half-key2" and "door". These will correspond to "object types" that we will define below.
 *   Add a custom property to the door object. Call it "state", and set it's value to "closed".
-*   Also, pay close attention to the IDs that TILED assignes to your objects. You cannot edit those easily from TILED itself, butwhen you save the file as .tmx, you can just open the file and edit those with a text editor.
+*   Also, pay close attention to the IDs that TILED assigns to your objects. If you define a custom property called "ID", the PAKET compiler will use this property instead. But if it does not exist, it will default to the IDs assigned by TILED itself.
 
   
 Step 3: Creating the Game Script.
