@@ -263,7 +263,7 @@ Moreover, in addition to the image, there are two other things that can be defin
 The second additional thing that can be specified for a state is the collision mask. If you want the main character to collide with objects and not be able to walk through them, you should specify a collision mask. Collisions are calculated at a 2x4 pixel block in CPC and 4x4 pixel blocks on MSX. The collision mask thus, has just a list of parameters: a series of strings, each representing a row of the collision mask, and where 0 means no collision, and 1 means collision. The following is an example of an object (a couch) with only one state with selection and collision masks.
 
     
-    object("couch", "butaca", "Hay un cojón."):
+    object("couch", "butaca", "Hay un cojín."):
         state("idle", "front"):
             image("object-couch.png")
             selection(box)
