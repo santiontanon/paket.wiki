@@ -585,6 +585,7 @@ The following scripts are supported:
 *   draw-cutscene-image-rectangle(tilex, tiley, imagename, x1, y1, x2, y2): same as the one above, but you specify four extra parameters, that determine which a rectangle within the image to draw. Note: this is only implemented for mode 0 images at the moment. x1, y1, x2 and y2 will be ignored in mode 1 images.
 *   play-sfx(sfx-filename): this commands is used to play sound effects. See the section on sound effects below to learn more.
 *   play-tsv-song(song-filename, tempo): starts playing a song in tsv format (see below for music formats). You can optionally pass a third parameter "force-restart" (e.g. play-tsv-song("music/mysong1.tsv", 6, force-restart)). "tempo=1" is the fastest, and the larger the tempo, the slower the music will play. By default, if you call play-tsv-song with the same song that is already playing, the only effect it will have is to overwrite the current tempo (i.e., you can make teh song faster or slower), but if you specify "force-restart", the song will be restarted even if it's the current song it's playing.
+*   play-wyz-song(song-filename): starts playing a song in wyz format (see below for music formats). You can optionally pass a third parameter "force-restart" (e.g. play-tsv-song("music/mysong1.mus", force-restart)).
 *   stop-song(): stops playing the current song.
 *   pause(amount): pauses the game for a predefined amount of time (measured in game frames: pause(25) corresponds to pausing for one second in 50Hz machines).
 *   skippable-pause(amount): same as "pause(amount)", but can be skipped pressing space / button 1
@@ -798,7 +799,7 @@ The PAKET compiler can translate among SFX formats, so you can mix effects in al
 
 ### <a name="music"></a>Music
 
-The PAKET engine currently only supports two music formats: .tsv and WYZ.  
+The PAKET engine currently only supports two music formats: .tsv and WYZ. The compiler will use one or another based on whether you use the play-tsv-song or play-wyz-song commands. You can only use one or the other, but not mix them.
   
 **TSV Music**  
   
