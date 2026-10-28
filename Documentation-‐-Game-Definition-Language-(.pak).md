@@ -81,6 +81,7 @@ The next thing that should be defined are the basic graphics of the game (the lo
     pathfinding(on-collision)
     double-click-on-exit(true)
     load-save-game-script("my-loading-saving-script")
+    wyz-instruments-file("instruments.asm")
           
 
 The loading-screen command is optional. If it is not provided, the game will simply not have a loading screen. This feature is currently only supported when compiling for Amstrad CPC. It will be ignored when compiling for MSX. In Amstrad CPC, the engine assumes the loading screens are in Mode 0, but you can specify if the images are in Mode 1 by adding an additional optional parameter to the call specifying the mode, like this: loading-screen("loading-screen.png", cpc-mode1). You can pass "cpc-mode0" or "cpc-mode1" to this additional optional parameter. Additionally, by default, loading screens are displayed for 5 seconds before the loading process continues. But you can change this behavior by specifying an additional integer parameter, which sets the number of seconds the image will be displayed. If you specify 0 seconds, the image will remain on the screen until "space" is pressed. Also, notice that specifying more than 218 seconds might result in random display times. An example of the command with wait time included is: loading-screen("loading-screen.png", 10, cpc-mode1), for displaying the image for 10 seconds.
@@ -106,6 +107,8 @@ One of the triggers used to create rules is "use-item-with-item". By default, "u
 The "double-click-on-exit(true)" command, activates a feature of the engine, where if the player double clicks on an exit (and there is a path to it), the game will directly execute the effect of the rule associated with that exit (to directly teleport to the other room, without waiting for the player to arrive at the exit). By default this is off, but it helps reducing the tediousness of navigating through rooms in point-and-click games. Also, note that this feature can only be turned on if path finding is turned on.  
   
 The "load-save-game-script("my-loading-saving-script")" command is optional and defines which script will be called when the player clicks on the "load/save game" icon in the gui. If this is not specified, loading/saving game will not be supported by the game, and nothing will happen if you click there (you can just leave that space empty when designing the GUI).  
+
+Finally, if you are using WYZTracker for the music, you can use the wyz-instruments-file command to specify the name of the instruments file (see more details on this below in the WYZTracker section).
   
 **Palette for importing graphics:** When the compiler processes graphic files, it will try to convert RGB colors to the specific target platform color palette. The PAKET compiler uses a predefined color palette for CPC and MSX for this purpose, but it can be overwritten if necessary as follows (for example):
 
@@ -887,6 +890,11 @@ This is an example of the first few lines of a music tsv file:
   
 This is the [WYZTracker](https://github.com/AugustoRuiz/WYZTracker) format. This is a much more powerful player that supports many effects and allows you to create more complex songs, but at the price of being larger and using a bit more CPU. Please see the WYZTracker website for more details on this format.  
   
-Just have in mind that you need both the .mus file, and there should be a corresponding .mus.asm file (same file name as the .mus one, just with an added .asm extension) containing the instrument data. And remember that MSX/CPC have a different PSG base frequency, and you will have to export your song from the WYZTracker differently for each computer, or the note frequencies will not be correct.
+Just have in mind that you need both the .mus file, and the instruments file (a .asm file) containing the instrument data. If you have only one song, say it is called "my-music.mus", you can just rename the instruments file as "my-music.mus.asm" and the compiler will find it. But if you have more than one song, sicne WYZTracker generates a single unified instruments file for all songs, you can specify the name of your instruments file with a command like this towards the beginning of your main .pak file:
+
+wyz-instruments-file("instruments.asm")
+
+
+And remember that MSX/CPC have a different PSG base frequency, and you will have to export your song from the WYZTracker differently for each computer, or the note frequencies will not be correct.
 
 Back [home](https://github.com/santiontanon/paket/wiki)
