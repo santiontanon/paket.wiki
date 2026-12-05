@@ -687,7 +687,7 @@ Cutscene images should be created using TILED. To define an image to be used in 
 
 This defines an image called "candle-puzzle-clue-image", which is loaded from the "cutscenes/bg-tiles-clue-mode1.tmx" TILED file (only the first tiles layer will be used, all object layers ignored). You can add additional options:
 
-*   self-contained-tileset: this tells the compiler that this image uses a separate tileset from that used in the game, which will be compressed in the image itself (Note: for now, this option must be specified, and is the only one supported by the engine).
+*   self-contained-tileset: this tells the compiler that this image uses a separate tileset from that used in the game, which will be compressed in the image itself. Note: for now, this option must be specified, and is the only one supported by the engine. This means that the tileset used in cutscenes is NOT shared with those used for the rooms. Hence, do not bother reusing tiles from those used in the rooms, as it will not save space.
 *   cpc-mode0: this is a platform-specific flag (it will be ignored in other platforms like MSX), telling the engine that if we are in an amstrad CPC, this image will be displayed in screen mode 0.
 *   cpc-mode1: this is a platform-specific flag (it will be ignored in other platforms like MSX), telling the engine that if we are in an amstrad CPC, this image will be displayed in screen mode 1, instead of the default screen mode 0 used by the in-game graphics.
 *   no-palette: tells the engine not to store the palette of this image, and to display it in whichever is the current palette (might not have any effect in platforms like MSX, where the palette cannot be changed anyway).
