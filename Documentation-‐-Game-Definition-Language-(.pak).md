@@ -80,7 +80,7 @@ The next thing that should be defined are the basic graphics of the game (the lo
     use-item-with-item-symmetric(true)
     pathfinding(on-collision)
     double-click-on-exit(true)
-    load-save-game-script("my-loading-saving-script")
+    load-save-game-script("my-loading-saving-script" "load or save")
     wyz-instruments-file("instruments.asm")
           
 
@@ -106,7 +106,7 @@ One of the triggers used to create rules is "use-item-with-item". By default, "u
 
 The "double-click-on-exit(true)" command, activates a feature of the engine, where if the player double clicks on an exit (and there is a path to it), the game will directly execute the effect of the rule associated with that exit (to directly teleport to the other room, without waiting for the player to arrive at the exit). By default this is off, but it helps reducing the tediousness of navigating through rooms in point-and-click games. Also, note that this feature can only be turned on if path finding is turned on.  
   
-The "load-save-game-script("my-loading-saving-script")" command is optional and defines which script will be called when the player clicks on the "load/save game" icon in the gui. If this is not specified, loading/saving game will not be supported by the game, and nothing will happen if you click there (you can just leave that space empty when designing the GUI).  
+The "load-save-game-script("my-loading-saving-script", "load or save")" command is optional and defines which script will be called when the player clicks on the "load/save game" icon in the gui. If this is not specified, loading/saving game will not be supported by the game, and nothing will happen if you click there (you can just leave that space empty when designing the GUI). This command has an optional second argument, that if specified makes the text you write there, in this case "load or save", appears as the preview text when the pointer hovers over the disk icon.
 
 Finally, if you are using WYZTracker for the music, you can use the wyz-instruments-file command to specify the name of the instruments file (see more details on this below in the WYZTracker section).
   
@@ -702,7 +702,7 @@ To define the actual script/code of a cutscene, use the "define-script" command 
 
 The engine provides functionality to save the current game to tape/disk/cartridge, and then restore it. To activate this, you first need to use the "load-save-game-script" global configuration option, with this option, you can specify a script that will be executed when the player clicks on the "disc" icon in the gui. If this option is not specified, then that icon does nothing (and you might as well not even draw it in your own gui). For example, this script could be this way if you are saving games to tape:  
 
-    load-save-game-script("my-loading-saving-script")
+    load-save-game-script("my-loading-saving-script", "load or save")
     
     script("my-loading-saving-script"):
         start-dialogue("load-save-game")
@@ -733,7 +733,7 @@ The engine provides functionality to save the current game to tape/disk/cartridg
 
 What the code above does is:
 
-*   The "load-save-game-script" option tells the game engine that the "disc" icon in the gui triggers the script called "my-loading-saving-script".
+*   The "load-save-game-script" command tells the game engine that the "disc" icon in the gui triggers the script called "my-loading-saving-script". The second (optional) argument of "load-save-game-script" states that when the mouse hovers over the "disc" icon the text "load or save" will be displayed as a preview.
 *   We then define that script, which all it does is to start a dialogue called "load-save-game". Using a dialogue to implement a menu with various options is a simple way to deal with this. But of course, you can do this in many different ways in your own game. For example, calling a custom assembler routine.
 *   We then define the dialogue, that in this case has 3 options: one to cancel and return to the game, one to save the game and one to load the game.
 *   Saving the game: the "save-game()" script will save the game to tape, disk or cartridge (depending on the platform), but it assumes that a tape/disk/etc. has been placed in the tape recorder, and that the "REC" button has already been pressed (or that a non-write protected disk is present in the disk drive, etc.). Hence the message that we display telling the user to do so. Also, notice that when loading/saving to tape, interrupts are disabled, and hence we cannot maintain the split mode 0/mode 1 screen mode in Amstrad, and hence, we clear the text area ("clear-text-area()") so that we only need mode 0.
