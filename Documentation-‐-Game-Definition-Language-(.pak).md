@@ -806,9 +806,11 @@ The PAKET engine currently only supports two music formats: .tsv and WYZ. The co
   
 **TSV Music**  
   
-This is the native PAKET engine music format. It is designed to be very compact and save space and CPU. But it is very limited. TSV music is defined in .tsv files (tab-separated values). You can edit a .tsv file with either a text editor, or with any spreadsheet editing software, such as OpenOffice, Google Sheets, or Excel. In general, the idea is to store each of the 3 PSG channels in a column, and have each row as a time step (similar to the way you would edit it in a tracker).  
-  
-You can put whatever you want in the top rows of the tsv file, until you reach a row that has either "instruments:" or "instruments-with-speed:" in the first column. Following this row, you should include the instrument definitions, for example:  
+This is the native PAKET engine music format. It is designed to be very compact and save space and CPU. In its basic form it is very limited, but since version v1.3.0, the functionality has been greatly expanded. Here we will just explain the basic format, but you can see the full documentation [here](https://github.com/santiontanon/paket/wiki/TSV-Music-Format)).
+
+TSV music is defined in .tsv files (tab-separated values). You can edit a .tsv file with either a text editor, or with any spreadsheet editing software, such as OpenOffice, Google Sheets, or Excel. In general, the idea is to store each of the 3 PSG channels in a column, and have each row as a time step (similar to the way you would edit it in a tracker).  
+
+The basic idea is that at the beginning of the file you will define your instruments or sfx, for example:
 
     
     instruments:
@@ -822,11 +824,7 @@ or
     instruments-with-speed:
     instrument1 2 10,11,10,11,10,12,10,8,9,10,8,6,7,8,6,-4
     instrument3 4 1,2,3,4,5,6,7,8,9,10,11,12,12,12,12,12,11,10,9,8,7,6,5,4,3,2,1
-        
-
-Each instrument will be defined by its name in the first tsv column, and a comma-separated list of volumes in the second column. These volumes define the envelope of the instrument. Any row that has values for both the first and second column after the "instruments:" keyword will try to be parsed as an instrument, all other rows will be ignored, until finding a row that has either "sfx:" or "song:" in the first cell. If the last number is negative, it means a repeat (e.g. "-4" means that the last 4 volume values will be repeated in a loop).  
-  
-The difference of "instruments:" and "instruments-with-speed:" is that when you specify a speed, each volume is repeated for an extra number of cycles equal to the speed value. So, basically, if you specify "0" as the speed, "instruments-with-speed:" is equivalent to "instruments:", if you specify "1" as the speed for an instrument, then it's like if each volume value was repeated twice, if you specify a "2", it's like if it was repeated 3 times, etc. One caveat is that if you use "instruments-with-speed:" then assembler code to manage the instrument speed will be added to the music player, and it'll be ~100 bytes longer. So, if you are tight on memory and you can do without speed in your instruments, you might be able to save some bytes.  
+         
   
 Following the "sfx:" row, you should include sfx definitions if any (if you are not using sfx, then you do not need to even have an "sfx:" tag). For example:  
 
@@ -885,6 +883,7 @@ This is an example of the first few lines of a music tsv file:
     Re#2    sfx(open_hihat)    
         
 
+As mentioned earlier, the .tsv format has been greatly expanded in v1.3.0, and the full documentation can be found [here](https://github.com/santiontanon/paket/wiki/TSV-Music-Format)).
   
 **WYZ Music**  
   
