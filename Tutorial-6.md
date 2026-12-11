@@ -5,7 +5,9 @@ This sixth tutorial will teach you how to compose music in the PAKET Engine's na
 
 Unlike previous tutorials, we will not build a new game from scratch here; instead, we have prepared a small "music jukebox" project with **12 buttons**, each playing a different demo song that showcases these PSG techniques. You can find the full project in the repository at [`examples/tutorials/tutorial6-music`](https://github.com/santiontanon/paket/tree/main/examples/tutorials/tutorial6-music), and the complete format reference in the [TSV Music Format documentation](https://github.com/santiontanon/paket/wiki).
 
-<!-- SCREENSHOT 1: tutorial6-music jukebox running on MSX or CPC with a song selected and its description shown in the text area -->
+
+<img width="695" height="497" alt="tutorial6-music jukebox running on CPC with a song selected and its description shown in the text area" src="https://github.com/user-attachments/assets/36a47cfa-2300-4610-ab39-d32fdaebcf69" />
+
 
 
 Step 1: Exploring the Example Project & Choosing an Editor.
@@ -24,7 +26,7 @@ A `.tsv` file is simply a **Tab-Separated Values** text file:
 - **Spreadsheet editor (recommended for beginners)**: Google Sheets, LibreOffice Calc, or Excel. Putting the 3 PSG channels into columns `A`, `B`, and `C` gives you a clean, tracker-like grid where it is easy to align beats across channels. When you are done, just export or download the sheet as **Tab-separated values (`.tsv`)**.
 - **Plain text editor**: VS Code, Notepad++, Sublime Text, or Vim also work great—just make sure your editor inserts real **Tab** characters (`\t`) between columns rather than spaces.
 
-<!-- SCREENSHOT 2: A .tsv song open in Google Sheets or LibreOffice Calc showing the 3 columns (A, B, C) for the 3 PSG channels -->
+<img width="568" height="729" alt="A .tsv song open in Google Sheets" src="https://github.com/user-attachments/assets/0a8008a0-7b77-4f5b-bc3c-155d7a56db47" />
 
 
 Step 2: Creating Your First `.tsv` Song.
