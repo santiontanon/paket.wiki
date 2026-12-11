@@ -255,6 +255,6 @@ Recompile with `./build-msx.sh` or `./build-cpc.sh`, fire up your emulator, and 
 ### Where to Go Next
 
 *   **Inspect the other 11 demo songs** in `examples/tutorials/tutorial6-music/msx/` to see real-world examples of FM metallic bells (`bell_waltz_clocktower_pkt.tsv`), breathy pan-flute & ocarina (`wind3_andes_panflute_pkt.tsv`), dual-channel C64 PWM (`pwm1_c64_demoscene_pkt.tsv`), `hw_env_offset` phased electro bass (`electro1_cyberpunk_club_pkt.tsv`), and built-in dub-echo chords (`inline5_dub_minimal_4ch_v2_pkt.tsv`).
-*   **Read the full [TSV Music Format Reference](https://github.com/santiontanon/paket/wiki)** for every supported attribute, mixer mode, hardware envelope shape, and copy-pasteable instrument recipes.
+*   **Read the full [TSV Music Format Reference](https://github.com/santiontanon/paket/wiki/TSV-Music-Format)** for every supported attribute, mixer mode, hardware envelope shape, and copy-pasteable instrument recipes.
 
 Back [home](https://github.com/santiontanon/paket/wiki)
