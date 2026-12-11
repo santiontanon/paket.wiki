@@ -164,7 +164,6 @@ snare	"snare.afx"
 hihat	"hihat.afx"
 ```
 
-<!-- SCREENSHOT 3: AYFXEdit showing a simple snare or hi-hat sound effect being edited -->
 
 When triggered with `sfx(snare)`, the effect plays on PAKET's dedicated SFX channel (Channel 3) until it finishes. This is ideal for long sound effects like noise-sweep risers, downlifters, or a dedicated percussion channel (see `sfx2_progressive_drop_pkt.tsv` and `dreamwave2_sunset_pkt.tsv` in `tutorial6-music` for examples).
 
