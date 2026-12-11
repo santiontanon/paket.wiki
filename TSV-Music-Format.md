@@ -377,4 +377,44 @@ si4	slide(4),si2	drum(sfx_hat)
 		
 ```
 
+---
+
+## <a name="replayer-rom--ram-cost-by-feature"></a>8. Replayer ROM & RAM Cost by Feature
+
+PAKET automatically compiles only the replayer features used by at least one song in your game. The tables below show the exact Z80 replayer code (ROM) and state variables (RAM, excluding `music_buffer` and song/instrument/note data tables):
+
+| Feature / TSV Syntax | Incremental ROM | Incremental RAM | Notes |
+|---|---:|---:|---|
+| **Minimal Base** (3ch notes + `instruments:`) | **737 B** | **54 B** | Core player, PSG flush, basic volume envelopes |
+| `volume()` | +36 B | +3 B | Per-channel attenuation |
+| `Repeat()` / `EndRepeat` | +66 B | +14 B | Up to 3 nested repeat levels |
+| `PlaySong()` | +26 B | +0 B | Song chaining / sub-songs |
+| `sfx()` | +27 B | +0 B | Triggering external/inline SFX on SFX channel |
+| `vol_speed=` (`instruments-with-speed:`) | +41 B | +6 B | Per-instrument volume tick divider |
+| `vol=` loop (`-N`) | +12 B | +0 B | Tremolo, sidechain pump, gated synths |
+| `arp=` | +84 B | +9 B | Chord arpeggios & harmonic strikes |
+| `arp_speed=` *(over `arp=`)* | +29 B | +6 B | Per-instrument arpeggio tick divider |
+| `pitch=` | +116 B | +12 B | Vibrato, pitch scoops, detune, slap bass |
+| `glide=` | +135 B | +15 B | Exponential auto-glide |
+| `portamento=` / `slide()` | +334 B | +30 B | Linear pitch slides (heaviest single feature) |
+| `mixer=` | +131 B | +6 B | Tone/noise/envelope switching per tick |
+| `hw_env=` | +110 B | +10 B | Hardware saw/triangle waveforms (`R11`–`R13`) |
+| `hw_env_offset=` *(over `hw_env=`)* | +95 B | +9 B | Phased/detuned hardware-envelope timbre |
+| `drum()` on Channel 3 only *(Layout A)* | +184 B | +5 B | Fast single-channel 4ch inline drums |
+| `drum()` on Channel 1 or 2 *(Layout B, over A)* | +218 B | +10 B | Adds any-channel register remapping |
+
+> **Shared helpers**: Several features share internal Z80 routines (envelope looping, 16-bit division, signed period math, base-period tracking), which are only included once—so enabling multiple features together costs **less** than the sum of their individual rows.
+
+### Typical Full Configurations
+
+| Configuration | Total ROM | Total RAM |
+|---|---:|---:|
+| **Minimal** (notes + basic `instruments:`) | 737 B | 54 B |
+| **Classic PAKET** (`volume`, `vol_speed`, `vol` loop, `Repeat`, `sfx`) | 919 B | 77 B |
+| **Typical 4-Ch Modern** (`volume`, `vol` loop, `arp` + `arp_speed`, `pitch`, `drum` Ch 3) | 1,197 B | 92 B |
+| **All Features (Layout A — `drum()` on Ch 3 only)** | 2,022 B | 173 B |
+| **All Features (Layout B — `drum()` on any channel)** | 2,222 B | 183 B |
+
+*(Exact ROM size varies slightly depending on song compression, multipage switching, and AYFX settings in your `.pak` project.)*
+
 Back [home](https://github.com/santiontanon/paket/wiki)
